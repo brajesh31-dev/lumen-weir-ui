@@ -52,6 +52,7 @@ try{
  await inspect("weir","(e.value=0,null)");
  assert.deepEqual(await expr("historyValues"),[1]);
  await cdp("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:2,mobile:true});
+ await cdp("Emulation.setTouchEmulationEnabled",{enabled:true,maxTouchPoints:1});
  await cdp("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
  for(const m of ["weir","head","race"]){
   await go("/"+m+"/","lumen-"+m);
@@ -62,6 +63,13 @@ try{
    await key(" ","Space",32);
    assert.equal(await target("weir",".spill","opacity"),"1");
    assert.equal(await target("weir",".spill","transitionDuration"),"0s");
+   await inspect("weir","(b.scrollIntoView({block:'center'}),null)");
+   const pt=await inspect("weir","(r=>({x:r.x+r.width/2,y:r.y+r.height/2}))(b.getBoundingClientRect())");
+   await cdp("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[pt]});
+   await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+   assert.equal(await inspect("weir","e.value"),0);
+   assert.equal(await target("weir",".spill","opacity"),"0.04");
+   await inspect("weir","(e.setAttribute('value','1'),null)");
   }
   if(m==="head"){
    await key("End","End",35);
@@ -82,7 +90,7 @@ try{
   const img=await cdp('Page.captureScreenshot',{format:'png'});
   await writeFile(process.env.LUMEN_SCREENSHOT,Buffer.from(img.data,'base64'));
  }
- console.log("Chromium passed: four routes, native keyboard, delayed spill and exact resting style, disabled state, 390px layout, and reduced motion.");
+ console.log("Chromium passed: four routes, native keyboard, delayed spill and exact resting style, disabled state, touch at 390px layout, and reduced motion.");
 }finally{
  socket?.close();browser.kill();server.close();await sleep(200);await rm(dir,{recursive:true,force:true,maxRetries:3});
 }
