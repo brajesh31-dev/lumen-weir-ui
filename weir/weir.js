@@ -64,7 +64,8 @@ class LumenControl extends HTMLElement {
     this.#parts=Object.fromEntries(['gate','spill','splash','upstream','stream-light','drawbar','signal','impact'].map(n=>[n,this.#graphic.querySelector('.'+n)]));
     this.#control.addEventListener('pointerdown',this.#prime);
     this.#control.addEventListener('pointerup',this.#releasePrime);
-    for(const name of ['pointercancel','pointerleave','blur'])this.#control.addEventListener(name,this.#pointerCancel);
+    for(const name of ['pointercancel','blur'])this.#control.addEventListener(name,this.#pointerCancel);
+    this.#control.addEventListener('pointerleave',()=>{if(this.#primeAt!==null)this.#pointerCancel()});
     this.#control.addEventListener('keyup',event=>{if(event.key===' '||event.key==='Enter')this.#releasePrime()});
     this.#control.addEventListener('keydown',event=>{if(event.key===' '||event.key==='Enter')this.#prime()});
     this.#control.addEventListener("click",()=>{
