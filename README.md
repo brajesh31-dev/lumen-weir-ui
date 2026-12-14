@@ -1,6 +1,6 @@
 # Lumen Weir UI
 
-Eight responsive, browser-native hydraulic controls. Original SVG art layers cast light over brushed steel, brass guides, glass reflections, and luminous water. The shutters release with a second beat, the pressure marker follows the pool, and the selector opens one spillway at a time.
+Eight responsive, browser-native hydraulic controls. Original SVG art layers cast light over brushed steel, brass guides, glass reflections, and luminous water. The gate stores effort under a held press, then lifts before a brief splash, and draws down the head; a quick tap makes a quieter impact. Purge charges before opening its valve, hits a bright threshold, then drains and settles. The pressure marker follows the pool, and the selector opens one spillway at a time.
 
 [GitHub Pages gallery (after deployment)](https://brajesh31-dev.github.io/lumen-weir-ui/) · [API](docs/API.md) · [Release phases](PHASES.md)
 
