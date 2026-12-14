@@ -1,0 +1,30 @@
+{
+  "name": "@brajesh31-dev/lumen-weir-ui",
+  "version": "1.0.0",
+  "description": "Glass-and-brass hydraulic Web Components with responsive demo pages.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "sideEffects": true,
+  "exports": {
+    ".": "./lumen-weir-ui.js",
+    "./weir": "./weir/weir.js",
+    "./head": "./head/head.js",
+    "./race": "./race/race.js"
+  },
+  "files": [
+    "lumen-weir-ui.js",
+    "weir/weir.js",
+    "head/head.js",
+    "race/race.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/lumen-weir-ui.git"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/chromium.mjs",
+    "build:pages": "node scripts/build-pages.mjs"
+  }
+}
