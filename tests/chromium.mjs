@@ -59,7 +59,7 @@ try{
   assert.equal(await expr("['weir','head','race'].filter(m=>customElements.get('lumen-'+m)).length"),1);
   await inspect(m,"(b.focus(),null)");
   if(m==="weir"){
-   await key("Enter","Enter",13);
+   await key(" ","Space",32);
    assert.equal(await target("weir",".spill","opacity"),"1");
    assert.equal(await target("weir",".spill","transitionDuration"),"0s");
   }
