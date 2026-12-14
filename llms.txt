@@ -1,9 +1,14 @@
 # Lumen Weir UI
 
-Three original independent Web Components for hydraulic interfaces.
+Eight original independent Web Components for hydraulic interfaces.
 
 - [Weir Gate](weir/): open or seal flow.
 - [Pressure Head](head/): adjust a 0–100 cm waterline.
 - [Spillway Selector](race/): route flow to one of three branches.
+- [Yoke Divider](divider/): Balance flow between two etched glass flumes.
+- [Primer Piston](primer/): Charge the chamber in four strokes, then drain the accumulated pressure.
+- [Twin Float Band](float/): Set the lower and upper water marks without letting them cross.
+- [Purge Cycle](purge/): Start, pause, resume, or reset a three-second purge cycle.
+- [Screen Stack](mesh/): Combine three independent filter screens and inspect the layered result.
 - [API contract](docs/API.md)
 - [Release verification](PHASES.md)
