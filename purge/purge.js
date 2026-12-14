@@ -86,8 +86,8 @@ class LumenControl extends HTMLElement{
   const {plume,seat,pressure,runner}=this.#parts;
   const feed=this.#parts['pipe-flow'],light=this.#parts['wash-flare'];
   const charging=smooth(stage(v,0,.19))*(1-smooth(stage(v,.24,.46)));
-  const opened=smooth(stage(v,.22,.41))*(1-smooth(stage(v,.68,.92)));
-  const drain=smooth(stage(v,.34,.50))*(1-smooth(stage(v,.70,1)));
+  const opened=reduced?(v>=.41&&v<.85?1:0):smooth(stage(v,.22,.41))*(1-smooth(stage(v,.68,.92)));
+  const drain=reduced?(v>=.50&&v<1?.58:0):smooth(stage(v,.34,.50))*(1-smooth(stage(v,.70,1)));
   const flutter=reduced?1:.79+.21*Math.sin(78*v)**2;
   const hose=opened*flutter;
   seat.style.transform='translateY('+(-opened*28)+'px)';
@@ -96,7 +96,7 @@ class LumenControl extends HTMLElement{
   plume.style.opacity=String(drain*flutter);
   pressure.style.opacity=String(.15+.75*charging+.17*opened);
   pressure.style.transform=reduced?'':('scale('+(1+.18*charging)+')');
-  const strike=reduced?0:Math.sin(Math.PI*stage(v,.40,.64))**2;
+  const strike=reduced||v<=.40||v>=.64?0:Math.sin(Math.PI*stage(v,.40,.64))**2;
   const hit=this.#parts['wash-spark'];
   hit.style.opacity=String(strike);
   hit.style.transform='translateX('+((1-strike)*-11)+'px)';
