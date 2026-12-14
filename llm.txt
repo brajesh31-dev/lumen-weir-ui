@@ -1,0 +1,3 @@
+# Lumen Weir UI
+
+See [llms.txt](llms.txt) for the project integration index.
