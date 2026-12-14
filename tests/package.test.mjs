@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {mkdtempSync,readFileSync,readdirSync,mkdirSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-const modes=['weir','head','race'];
+const modes=['weir','head','race','divider','primer','float','purge','mesh'];
 test('site entry and independently addressable component documents',()=>{
  const root=readFileSync('index.html','utf8');
  for(const m of modes){
