@@ -1,0 +1,18 @@
+{
+  "name": "@brajesh31-dev/lumen-weir-ui-race",
+  "version": "1.0.0",
+  "description": "Spillway Selector: Send the spillway down a left, central, or right channel.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "sideEffects": true,
+  "exports": "./race.js",
+  "files": [
+    "race.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/lumen-weir-ui.git",
+    "directory": "race"
+  }
+}
