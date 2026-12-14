@@ -26,7 +26,7 @@ class LumenControl extends HTMLElement{
  <path d="M281 177h-49v44h-52m259-44h49v44h52" fill="none" stroke="url(#metal)" stroke-width="25" stroke-linejoin="round"/>
  <path d="M281 177h-49v44h-52m259-44h49v44h52" fill="none" stroke="#102c32" stroke-width="20" stroke-linejoin="round"/>
  <g clip-path="url(#purge-conduit)" fill="none"><path class="pipe-flow" pathLength="100" d="M180 221h52v-44h55m146 0h55v44h52" stroke="#a7fddd" stroke-width="7" stroke-dasharray="9 8 17 6"/><path class="plume" d="M441 178h47v42h51" stroke="url(#efflux)" stroke-width="17" stroke-linejoin="round"/></g>
- <circle cx="360" cy="177" r="88" fill="url(#glass)" stroke="url(#metal)" stroke-width="8"/><circle cx="360" cy="177" r="69" fill="#132b30" stroke="#b9dac8" stroke-opacity=".45" stroke-width="3" stroke-dasharray="2 7"/>
+ <g class="wash-spark" fill="none" stroke="#d4fff0" stroke-width="2.4" stroke-linecap="round"><path d="M541 217l27-9m-23 13h36m-37 4l23 10m-12-16l30-3m-30 15l18 10"/><ellipse cx="551" cy="220" rx="11" ry="17" stroke-opacity=".52"/></g><circle cx="360" cy="177" r="88" fill="url(#glass)" stroke="url(#metal)" stroke-width="8"/><circle cx="360" cy="177" r="69" fill="#132b30" stroke="#b9dac8" stroke-opacity=".45" stroke-width="3" stroke-dasharray="2 7"/>
  <circle cx="360" cy="177" r="59" fill="none" stroke="#adffdb" stroke-opacity=".2" stroke-width="10"/><circle class="arc" cx="360" cy="177" r="59" pathLength="100" fill="none" stroke="#adffdb" stroke-width="10" stroke-linecap="round" transform="rotate(-90 360 177)"/>
  <circle cx="360" cy="177" r="39" fill="#264342" stroke="#80aa9c" stroke-width="2"/><circle class="pressure" cx="360" cy="177" r="37" fill="url(#purge-light)"/>
  <g class="runner" fill="url(#metal)"><path class="vane" d="M361 172q15-31 35-18l-11 8-19 17z"/><path class="vane" d="M364 181q21 27-1 42l-4-13-4-23z"/><path class="vane" d="M355 177q-30 12-37-13l13 1 27 5z"/></g>
@@ -36,7 +36,7 @@ class LumenControl extends HTMLElement{
  </svg><div class="under"><h2>Purge Cycle</h2><p>Start, pause, resume, or reset a three-second purge cycle.</p><fieldset aria-label="Purge Cycle"><button id="main" type="button">Start purge</button><button id="reset" type="button">Reset</button><progress value="0" max="100" aria-label="Purge completion"></progress></fieldset><output aria-hidden="true"></output></div></article>`;
   this.#svg=root.querySelector('svg');
   this.#output=root.querySelector('output');
-  this.#parts=Object.fromEntries(['pipe-flow','plume','wash-flare','seat','pressure','runner'].map(name=>[name,this.#svg.querySelector('.'+name)]));
+  this.#parts=Object.fromEntries(['pipe-flow','plume','wash-flare','seat','pressure','runner','wash-spark'].map(name=>[name,this.#svg.querySelector('.'+name)]));
   this.#field=root.querySelector('fieldset');
   this.#controls=[...root.querySelectorAll('button,input')];
   const [a,b]=this.#controls;
@@ -96,7 +96,11 @@ class LumenControl extends HTMLElement{
   plume.style.opacity=String(drain*flutter);
   pressure.style.opacity=String(.15+.75*charging+.17*opened);
   pressure.style.transform=reduced?'':('scale('+(1+.18*charging)+')');
-  light.style.opacity=String(Math.max(charging*.53,drain*.75));
+  const strike=reduced?0:Math.sin(Math.PI*stage(v,.40,.64))**2;
+  const hit=this.#parts['wash-spark'];
+  hit.style.opacity=String(strike);
+  hit.style.transform='translateX('+((1-strike)*-11)+'px)';
+  light.style.opacity=String(unit(Math.max(charging*.53,drain*.75+strike*.23)));
   runner.style.transform=reduced?'':('rotate('+(v*132+smooth(stage(v,.15,.78))*510)+'deg)');
  }
  #render(){
