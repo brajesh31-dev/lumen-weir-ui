@@ -70,7 +70,7 @@ Set the `value` property to update from application state without replaying a us
 | Gate and purge choreography | [Motion design](docs/MOTION.md) |
 | Native semantics, keyboard, reduced motion | [Accessibility](ACCESSIBILITY.md) |
 | Offline, GitHub Packages, and public npm | [Distribution](docs/DISTRIBUTION.md) |
-| Verification, release gates, exact hosted revision | [Verification](docs/VERIFICATION.md) · [Release phases](PHASES.md) |
+| Verification, release gates, exact hosted revision | [Verification](docs/VERIFICATION.md) · [Release phases](PHASES.md) · [Changelog](CHANGELOG.md) |
 | Development or reporting | [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Security](SECURITY.md) |
 | Integration index | [llms.txt](llms.txt) |
 
@@ -83,4 +83,4 @@ Set the `value` property to update from application state without replaying a us
 
 ## License
 
-Original code and artwork, copyright (c) 2026 Brajesh Kumar, under the [MIT License](LICENSE). No external media or fonts are required.
+Original code and artwork, copyright (c) 2026 Brajesh Kumar, under the [MIT License](LICENSE). No external media or fonts are required. See [notices](NOTICE.md).
