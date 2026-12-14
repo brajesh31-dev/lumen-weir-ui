@@ -1,0 +1,18 @@
+{
+  "name": "@brajesh31-dev/lumen-weir-ui-divider",
+  "version": "1.0.0",
+  "description": "Yoke Divider: Balance flow between two etched glass flumes.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "sideEffects": true,
+  "exports": "./divider.js",
+  "files": [
+    "divider.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/lumen-weir-ui.git",
+    "directory": "divider"
+  }
+}
