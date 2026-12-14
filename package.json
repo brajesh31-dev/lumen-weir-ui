@@ -10,13 +10,23 @@
     ".": "./lumen-weir-ui.js",
     "./weir": "./weir/weir.js",
     "./head": "./head/head.js",
-    "./race": "./race/race.js"
+    "./race": "./race/race.js",
+    "./divider": "./divider/divider.js",
+    "./primer": "./primer/primer.js",
+    "./float": "./float/float.js",
+    "./purge": "./purge/purge.js",
+    "./mesh": "./mesh/mesh.js"
   },
   "files": [
     "lumen-weir-ui.js",
     "weir/weir.js",
     "head/head.js",
-    "race/race.js"
+    "race/race.js",
+    "divider/divider.js",
+    "primer/primer.js",
+    "float/float.js",
+    "purge/purge.js",
+    "mesh/mesh.js"
   ],
   "repository": {
     "type": "git",
