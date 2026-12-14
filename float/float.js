@@ -49,7 +49,7 @@ class LumenControl extends HTMLElement{
   this.#field.disabled=this.disabled;
   const a=this.#controls[0],b=this.#controls[1],v=this.#value;
   const s=selector=>this.#svg.querySelector(selector).style;
-  a.value=v[0];b.value=v[1];
+  a.max=v[1];b.min=v[0];a.value=v[0];b.value=v[1];
   s('.low').transform='translateY('+(-v[0]*1.2)+'px)';s('.high').transform='translateY('+((100-v[1])*1.2)+'px)';
   this.#svg.querySelector('.band').setAttribute('y',String(241-v[1]*1.2));
   this.#svg.querySelector('.band').setAttribute('height',String((v[1]-v[0])*1.2));
