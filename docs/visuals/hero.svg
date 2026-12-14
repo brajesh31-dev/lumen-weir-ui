@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 404" role="img" aria-labelledby="title desc">
+<title id="title">Lumen Weir UI hydraulic instrument field sheet</title>
+<desc id="desc">A brass yoke lifts a steel gate above luminous turquoise water, on a blueprint beside the title Lumen Weir.</desc>
+<defs>
+ <linearGradient id="back" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#1c3a3e"/><stop offset=".55" stop-color="#13282d"/><stop offset="1" stop-color="#0b171c"/></linearGradient>
+ <linearGradient id="steel"><stop stop-color="#33484c"/><stop offset=".41" stop-color="#b2c5b7"/><stop offset=".59" stop-color="#738780"/><stop offset="1" stop-color="#364e51"/></linearGradient>
+ <linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="707" y1="263" x2="1108" y2="121"><stop stop-color="#183438"/><stop offset=".43" stop-color="#426969"/><stop offset=".51" stop-color="#163a43"/><stop offset="1" stop-color="#87afaa"/></linearGradient>
+ <linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="0" y1="196" x2="0" y2="302"><stop stop-color="#b6ffe3"/><stop offset=".31" stop-color="#78efc7"/><stop offset=".86" stop-color="#2e7e78"/><stop offset="1" stop-color="#164553"/></linearGradient>
+ <linearGradient id="brass"><stop stop-color="#6e5941"/><stop offset=".43" stop-color="#ffe2a8"/><stop offset="1" stop-color="#735f48"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#90ffd3" stop-opacity=".41"/><stop offset="1" stop-color="#90ffd3" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 .5H28M.5 0V28" stroke="#99c6b6" opacity=".15"/><circle cx="1" cy="1" r="1.2" fill="#b5dfd1" opacity=".4"/></pattern>
+ <pattern id="mach" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#d2ead7" opacity=".16"/></pattern>
+ <clipPath id="vessel"><rect x="695" y="120" width="411" height="172" rx="12"/></clipPath>
+</defs>
+<rect x="1" y="1" width="1198" height="402" rx="25" fill="url(#back)" stroke="#577b7b" stroke-width="2"/>
+<rect x="18" y="18" width="1164" height="368" rx="17" fill="url(#grid)" stroke="#7aa099" stroke-opacity=".5"/>
+<path d="M29 77V28H90m1020 0h61v49m0 250v49h-61m-1020 0H29v-49" fill="none" stroke="#d7ae73" stroke-width="2"/>
+<rect x="51" y="58" width="476" height="273" rx="9" fill="#11282c" fill-opacity=".88" stroke="#5f8882"/>
+<text x="73" y="95" font-family="monospace" font-size="17" fill="#bdf5db" letter-spacing="4">SECTION 03 / GRAVITY</text>
+<path d="M73 114H489" stroke="#94c6b6" opacity=".48"/>
+<text x="69" y="182" font-family="Georgia, serif" font-size="76" fill="#f0fbf0" letter-spacing="-2">Lumen Weir</text>
+<text x="73" y="220" font-family="system-ui, sans-serif" font-size="20" fill="#cfe8da">Hydraulic controls in glass and brass</text>
+<path d="M73 244H489" stroke="#94c6b6" opacity=".48"/>
+<text x="73" y="278" font-family="monospace" font-size="16" fill="#f6d29b" letter-spacing="2">08 INSTRUMENTS • NATIVE WEB</text>
+<text x="73" y="304" font-family="system-ui, sans-serif" font-size="16" fill="#cfe8da">Original work by Brajesh Kumar</text>
+<ellipse cx="895" cy="208" rx="271" ry="158" fill="url(#light)"/>
+<path d="M615 174h57m451 0h34m-542 64h57m451 0h34" stroke="#9fbea9" stroke-opacity=".58" stroke-width="5"/>
+<rect x="678" y="101" width="445" height="209" rx="17" fill="url(#steel)" stroke="#abc2b6" stroke-width="2"/>
+<rect x="686" y="111" width="429" height="189" rx="15" fill="#13272b"/>
+<g clip-path="url(#vessel)">
+ <rect x="690" y="115" width="420" height="183" fill="url(#glass)"/>
+ <rect x="690" y="115" width="420" height="183" fill="url(#mach)"/>
+ <path d="M694 234q30-14 67 1t66 0t70 0t70 0t70 0t70-1v59H694Z" fill="url(#flow)" fill-opacity=".64" stroke="#b6fae0" stroke-width="2"/>
+ <path d="M842 168q62-15 117 0q-1 44 45 121H800q40-71 42-121Z" fill="url(#flow)" stroke="#b4fae0" stroke-width="1.4"/>
+ <path d="M852 169q-4 62-25 118m43-120q-3 45-8 120m38-123v125m27-122q4 61 16 121m5-121q2 46 31 121" fill="none" stroke="#c8fff0" stroke-opacity=".78" stroke-width="2"/>
+ <g fill="none" stroke="#defff2" stroke-width="2.5" stroke-linecap="round"><path d="M806 277q-15-13-28-14m38 8q-9-19-22-22m188 25q12-17 33-22m-20 27q18-10 35-10"/><ellipse cx="902" cy="284" rx="103" ry="4" opacity=".75"/></g>
+ <rect x="830" y="83" width="143" height="83" rx="9" fill="url(#steel)" stroke="#132a31" stroke-width="4"/>
+ <rect x="841" y="101" width="121" height="54" rx="4" fill="url(#mach)"/>
+ <path d="M842 127h118m-118 17h118" stroke="#d1e9db" opacity=".48"/>
+ <path d="M831 162h141" stroke="url(#brass)" stroke-width="5"/>
+ <path d="M707 286L866 117h34L738 286zm51 0L921 117h11L774 286z" fill="#d3fff1" opacity=".13"/>
+</g>
+<path d="M826 120v173m151-173v173" stroke="url(#brass)" stroke-width="4" opacity=".88"/>
+<path d="M704 145v-22h389" fill="none" stroke="#d3fff1" opacity=".6"/>
+<g fill="#c9e4d1" font-family="monospace" font-size="15"><text x="678" y="76">FIG. A</text><text x="1070" y="339">01 / 08</text></g>
+<circle cx="1146" cy="287" r="8" fill="#9af1c9"/><circle cx="1146" cy="287" r="14" fill="none" stroke="#b5ccac"/>
+</svg>
