@@ -1,0 +1,9 @@
+# Lumen Weir UI
+
+Three original independent Web Components for hydraulic interfaces.
+
+- [Weir Gate](weir/): open or seal flow.
+- [Pressure Head](head/): adjust a 0–100 cm waterline.
+- [Spillway Selector](race/): route flow to one of three branches.
+- [API contract](docs/API.md)
+- [Release verification](PHASES.md)
