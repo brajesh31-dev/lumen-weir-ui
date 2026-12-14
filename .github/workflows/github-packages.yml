@@ -8,6 +8,7 @@ on:
         description: Existing published vMAJOR.MINOR.PATCH tag
         required: true
 permissions:
+  actions: read
   contents: read
   packages: write
 concurrency:
@@ -59,5 +60,23 @@ jobs:
               fi
               rm -f "$error"
               [[ "$registry_integrity" == "$local_integrity" ]]
+              audit_dir="$(mktemp -d)"
+              npm pack "$pkg" --pack-destination "$audit_dir" --registry "$REGISTRY" --json > "$audit_dir/packed.json"
+              downloaded="$(jq -er '.[0].filename' "$audit_dir/packed.json")"
+              mkdir "$audit_dir/consumer"
+              (
+                cd "$audit_dir/consumer"
+                npm install --offline --ignore-scripts --no-audit --no-fund --no-save "$audit_dir/$downloaded"
+                check="$d" pkg_name="${pkg%@*}" node --input-type=module -e '
+                  import assert from "node:assert/strict";
+                  const tags = [];
+                  globalThis.HTMLElement = class {};
+                  globalThis.customElements = { get: (x) => tags.includes(x), define: (x) => tags.push(x) };
+                  await import(process.env.pkg_name);
+                  const expected = process.env.check === "." ? ["weir", "head", "race"] : [process.env.check];
+                  assert.deepEqual(tags, expected.map((x) => "lumen-" + x));
+                '
+              )
+              rm -rf "$audit_dir"
             )
           done
