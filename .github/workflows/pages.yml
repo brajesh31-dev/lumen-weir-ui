@@ -20,7 +20,13 @@ jobs:
       - run: npm test
       - run: npm run build:pages
       - name: Chrome interaction tests
-        run: CHROMIUM_BIN=google-chrome npm run test:browser
+        shell: bash
+        run: |
+          set -euo pipefail
+          browser_dir="$(mktemp -d)"
+          npm install --prefix "$browser_dir" --no-save --no-package-lock --ignore-scripts @sparticuz/chromium@158.0.1
+          chromium_path="$(node -e 'const {createRequire}=require("node:module"); const ref=createRequire(process.argv[1]+"/runner.cjs"); (async()=>{const mod=await import(ref.resolve("@sparticuz/chromium")); process.stdout.write(await mod.default.executablePath());})().catch(error=>{console.error(error);process.exitCode=1;})' "$browser_dir")"
+          CHROMIUM_BIN="$chromium_path" npm run test:browser
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:
