@@ -1,6 +1,6 @@
 # Lumen Weir UI
 
-Three responsive, browser-native hydraulic controls. Original SVG art layers cast light over brushed steel, brass guides, glass reflections, and luminous water. The shutters release with a second beat, the pressure marker follows the pool, and the selector opens one spillway at a time.
+Eight responsive, browser-native hydraulic controls. Original SVG art layers cast light over brushed steel, brass guides, glass reflections, and luminous water. The shutters release with a second beat, the pressure marker follows the pool, and the selector opens one spillway at a time.
 
 [GitHub Pages gallery (after deployment)](https://brajesh31-dev.github.io/lumen-weir-ui/) · [API](docs/API.md) · [Release phases](PHASES.md)
 
@@ -9,6 +9,11 @@ Three responsive, browser-native hydraulic controls. Original SVG art layers cas
 | Weir Gate | `lumen-weir` | `npm install @brajesh31-dev/lumen-weir-ui-weir` |
 | Pressure Head | `lumen-head` | `npm install @brajesh31-dev/lumen-weir-ui-head` |
 | Spillway Selector | `lumen-race` | `npm install @brajesh31-dev/lumen-weir-ui-race` |
+| Yoke Divider | `lumen-divider` | `npm install @brajesh31-dev/lumen-weir-ui-divider` |
+| Primer Piston | `lumen-primer` | `npm install @brajesh31-dev/lumen-weir-ui-primer` |
+| Twin Float Band | `lumen-float` | `npm install @brajesh31-dev/lumen-weir-ui-float` |
+| Purge Cycle | `lumen-purge` | `npm install @brajesh31-dev/lumen-weir-ui-purge` |
+| Screen Stack | `lumen-mesh` | `npm install @brajesh31-dev/lumen-weir-ui-mesh` |
 
 Workbench: `npm run build:pages`, then `python3 -m http.server 8080 --directory site`. Open the gallery or a component's own route. Published packages have no runtime dependencies and do not register unrelated controls.
 
