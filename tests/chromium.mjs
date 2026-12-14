@@ -35,7 +35,7 @@ try{
 
  await cdp("Runtime.enable");
  await go("/","lumen-weir");
- assert.equal(await expr("document.querySelectorAll('main>section').length"),3);
+ assert.equal(await expr("document.querySelectorAll('main>section').length"),8);
  await inspect("weir","(window.historyValues=[],e.addEventListener('lumen-value-change',ev=>historyValues.push(ev.detail.value)),b.focus(),null)");
  await key(" ","Space",32);
  assert.equal(await inspect("weir","e.value"),1);
@@ -83,6 +83,62 @@ try{
   }
   assert.equal(await inspect(m,"e.value"),({weir:1,head:100,race:2})[m],m);
  }
+
+ const modes=["weir","head","race","divider","primer","float","purge","mesh"];
+ const deep=(m,body)=>expr("(async()=>{const e=document.querySelector('lumen-"+m+"');const root=e.shadowRoot;const input=(sel)=>root.querySelector(sel);"+body+"})()");
+ for(const m of modes.slice(3)){
+  await go("/"+m+"/","lumen-"+m);
+  assert.equal(await expr("document.documentElement.scrollWidth <= innerWidth"),true,m);
+  assert.equal(await expr(JSON.stringify(modes)+".filter(m=>customElements.get('lumen-'+m)).length"),1,m);
+  await deep(m,"window.values=[];e.addEventListener('lumen-value-change',ev=>values.push(ev.detail.value));input('#main').focus()");
+  if(m==="divider"){
+   await key("End","End",35);
+   assert.equal(await inspect(m,"e.value"),100);
+   assert.deepEqual(await expr("values"),[100]);
+   assert.equal(await target(m,".yoke","transitionDuration"),"0s");
+  }
+  if(m==="primer"){
+   for(let i=0;i<4;i++)await key(" ","Space",32);
+   assert.equal(await inspect(m,"e.value"),4);
+   assert.equal(await deep(m,"return input('#main').disabled"),true);
+   await deep(m,"input('#reset').focus()");
+   await key(" ","Space",32);
+   assert.deepEqual(await expr("values"),[1,2,3,4,0]);
+  }
+  if(m==="float"){
+   await key("End","End",35);
+   assert.deepEqual(await inspect(m,"e.value"),[72,72]);
+   await deep(m,"input('#upper').focus()");
+   await key("End","End",35);
+   assert.deepEqual(await inspect(m,"e.value"),[72,100]);
+   assert.deepEqual(await expr("values"),[[72,72],[72,100]]);
+   await deep(m,"e.setAttribute('value','80,20');const arr=e.value;arr.pop()");
+   assert.deepEqual(await inspect(m,"e.value"),[20,80]);
+  }
+  if(m==="purge"){
+   await key(" ","Space",32);await sleep(350);
+   await key(" ","Space",32);
+   const paused=await inspect(m,"e.value");
+   assert.equal(paused>0&&paused<100,true,paused);
+   await sleep(220);
+   assert.equal(await inspect(m,"e.value"),paused);
+   await key(" ","Space",32);
+   for(let n=0;n<40&&await inspect(m,"e.value")!==100;n++)await sleep(100);
+   assert.equal(await inspect(m,"e.value"),100);
+   assert.deepEqual(await expr("values"),[100]);
+   await deep(m,"input('#reset').focus()");
+   await key(" ","Space",32);
+   assert.deepEqual(await expr("values"),[100,0]);
+  }
+  if(m==="mesh"){
+   await key(" ","Space",32);
+   await deep(m,"input('[data-bit=\"4\"]').focus()");
+   await key(" ","Space",32);
+   assert.equal(await inspect(m,"e.value"),4);
+   assert.deepEqual(await expr("values"),[0,4]);
+   assert.equal(await deep(m,"return root.querySelector('.s4').classList.contains('on')"),true);
+  }
+ }
  assert.deepEqual(errors,[]);
  await go("/", "lumen-weir");
  if(process.env.LUMEN_SCREENSHOT){
@@ -90,7 +146,7 @@ try{
   const img=await cdp('Page.captureScreenshot',{format:'png'});
   await writeFile(process.env.LUMEN_SCREENSHOT,Buffer.from(img.data,'base64'));
  }
- console.log("Chromium passed: four routes, native keyboard, delayed spill and exact resting style, disabled state, touch at 390px layout, and reduced motion.");
+ console.log("Chromium passed: nine routes, all eight controls, keyboard, delayed spill and resting style, disabled state, mobile touch, float boundaries, purge pause/resume, and reduced motion.");
 }finally{
  socket?.close();browser.kill();server.close();await sleep(200);await rm(dir,{recursive:true,force:true,maxRetries:3});
 }
