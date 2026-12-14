@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 286" role="img" aria-labelledby="title desc">
+<title id="title">Weir Gate motion study: preload, crest, settle</title>
+<desc id="desc">Three diagrams show a held closed gate, a lifted gate with a bright splash, and steady discharge above a lower waterline without spray.</desc>
+<defs><linearGradient id="p" x2="0" y2="1"><stop stop-color="#1f3b3f"/><stop offset="1" stop-color="#11282d"/></linearGradient><linearGradient id="g"><stop stop-color="#355458"/><stop offset=".5" stop-color="#a9beae"/><stop offset="1" stop-color="#4f6765"/></linearGradient><linearGradient id="w" x2="0" y2="1"><stop stop-color="#b1f7d8"/><stop offset="1" stop-color="#287d79"/></linearGradient><pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 .5h14m-13.5 0v14" stroke="#adebd0" opacity=".14"/></pattern><radialGradient id="hot"><stop stop-color="#89ffc5" stop-opacity=".46"/><stop offset="1" stop-color="#89ffc5" stop-opacity="0"/></radialGradient></defs>
+<rect x="1" y="1" width="1048" height="284" rx="18" fill="#0f2428" stroke="#638b84"/>
+<text x="23" y="34" fill="#b9ead1" font-family="monospace" font-size="16" letter-spacing="3">WEIR GATE / MOTION STUDY</text>
+<g fill="url(#p)" stroke="#527a73"><rect x="22" y="54" width="320" height="205" rx="9"/><rect x="364" y="54" width="320" height="205" rx="9"/><rect x="706" y="54" width="320" height="205" rx="9"/></g>
+<g fill="url(#grid)"><rect x="34" y="104" width="296" height="124"/><rect x="376" y="104" width="296" height="124"/><rect x="718" y="104" width="296" height="124"/></g>
+<g font-size="19" font-family="Georgia, serif" fill="#f5fcf1"><text x="38" y="84">01  Preload</text><text x="380" y="84">02  Crest</text><text x="722" y="84">03  Settle</text></g>
+<g fill="url(#w)" opacity=".75"><path d="M35 199q30-6 57 0t57 0t57 0t57 0t66 0v29H35Z"/><path d="M377 205q30-6 57 0t57 0t57 0t57 0t66 0v23H377Z"/><path d="M719 212q30-6 57 0t57 0t57 0t57 0t66 0v16H719Z"/></g>
+<ellipse cx="524" cy="194" rx="131" ry="44" fill="url(#hot)"/>
+<g fill="url(#g)" stroke="#1c393c" stroke-width="3"><rect x="143" y="119" width="78" height="96" rx="6"/><rect x="485" y="106" width="78" height="45" rx="6"/><rect x="827" y="106" width="78" height="45" rx="6"/></g>
+<path d="M176 111h12v23h-12z" fill="#f0c984"/>
+<g fill="url(#w)" stroke="#b5fbe0"><path d="M487 156q36-9 74 0q2 39 24 69H463q21-28 24-69Z"/><path d="M829 156q36-9 74 0q2 39 24 69H805q21-28 24-69Z"/></g>
+<path d="M503 157l-15 69m33-71v70m25-68l14 68m285-68l-15 69m33-71v70m25-68l14 68" fill="none" stroke="#b5fbe0" stroke-width="2"/>
+<g stroke="#e1ffef" stroke-width="2.2" fill="none" stroke-linecap="round"><ellipse cx="525" cy="223" rx="56" ry="4"/><path d="M464 218q-11-12-22-12m31 11q-8-19-18-19m128 19q11-12 21-12m-24 13q3-10 13-15"/></g>
+<g fill="#d0e4da" font-family="monospace" font-size="12" letter-spacing=".6"><text x="38" y="245">HOLD · NO FLOW YET</text><text x="380" y="245">CLEARANCE · PEAK SPLASH</text><text x="722" y="245">LOWER HEAD · NO SPRAY</text></g>
+</svg>
