@@ -1,0 +1,17 @@
+name: Report an accessibility barrier
+description: Which instrument and task were you using?
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Which instrument and task were you using? Include input method, browser and assistive technology if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Steps and observed behavior
+      description: Describe the input sequence, what you expected and what happened.
+    validations:
+      required: true
