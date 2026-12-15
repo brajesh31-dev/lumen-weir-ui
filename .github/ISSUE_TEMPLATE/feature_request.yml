@@ -1,0 +1,17 @@
+name: Propose an instrument improvement
+description: Which task should a user be able to complete?
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Which task should a user be able to complete? Describe the instrument and its current behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Proposed interaction
+      description: Describe the intended input, visible result and keyboard interaction.
+    validations:
+      required: true
