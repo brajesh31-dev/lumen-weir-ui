@@ -9,6 +9,10 @@ Eight framework-free Web Components that behave like a small hydraulic bench. Ra
 
 **Try first:** [Weir Gate](https://brajesh31-dev.github.io/lumen-weir-ui/weir/) rewards a held Space or pointer press; [Purge Cycle](https://brajesh31-dev.github.io/lumen-weir-ui/purge/) shows the difference between building pressure, the outlet burst, and the quiet state after the cycle.
 
+## Contents
+
+[Motion study](#motion-study) · [Component collection](#component-collection) · [Quickstart](#quickstart) · [Documentation](#documentation-hub) · [Verification](#verification-and-release-status) · [License](#license)
+
 ## Motion study
 
 ![Three actuation studies: preload, threshold splash, and steady discharge](docs/visuals/motion-study.svg)
@@ -17,7 +21,7 @@ The lift must clear the passage before the stream reaches the basin. At the thre
 
 ## Component collection
 
-The demo links work now. Package install commands map to distinct scoped names but are **not live registry installs yet**. Use the source/offline path below until each channel is confirmed.
+[Download v1.0.0](https://github.com/brajesh31-dev/lumen-weir-ui/releases/tag/v1.0.0) for the browser ZIP, individual package tarballs and checksums. The registry names below identify each component.
 
 | Live demo | Browser tag | Interaction | Standalone npm install after publication |
 | --- | --- | --- | --- |
@@ -72,13 +76,14 @@ Set the `value` property to update from application state without replaying a us
 | Offline, GitHub Packages, and public npm | [Distribution](docs/DISTRIBUTION.md) |
 | Verification, release gates, exact hosted revision | [Verification](docs/VERIFICATION.md) · [Release phases](PHASES.md) · [Changelog](CHANGELOG.md) |
 | Development or reporting | [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Security](SECURITY.md) |
+| Upgrade checklist decisions | [Project checklist](docs/CHECKLIST.md) |
 | Integration index | [llms.txt](llms.txt) |
 
 ## Verification and release status
 
 - **Pages:** [Live preview](https://brajesh31-dev.github.io/lumen-weir-ui/); tested Pages workflow run [49289040437](https://github.com/brajesh31-dev/lumen-weir-ui/actions/runs/49289040437).
 - **Packaging:** eight independent package archives and one umbrella verified through local offline installs. [Verification](docs/VERIFICATION.md) details the assertions.
-- **GitHub Releases:** no versioned release was listed at the documentation audit. [Release page](https://github.com/brajesh31-dev/lumen-weir-ui/releases).
+- **GitHub Releases:** [v1.0.0 archives and checksums](https://github.com/brajesh31-dev/lumen-weir-ui/releases/tag/v1.0.0).
 - **GitHub Packages and npmjs.com:** no published version verified. Do not interpret Pages or a local tarball as publication. [Distribution matrix](docs/DISTRIBUTION.md).
 
 ## License
