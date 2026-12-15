@@ -21,9 +21,9 @@ The lift must clear the passage before the stream reaches the basin. At the thre
 
 ## Component collection
 
-[Download v1.0.0](https://github.com/brajesh31-dev/lumen-weir-ui/releases/tag/v1.0.0) for the browser ZIP, individual package tarballs and checksums. The registry names below identify each component.
+[Download v1.0.0](https://github.com/brajesh31-dev/lumen-weir-ui/releases/tag/v1.0.0) for the browser ZIP, individual package tarballs and checksums. For registry installs, configure the `@brajesh31-dev` scope for GitHub Packages as described in the [distribution guide](docs/DISTRIBUTION.md).
 
-| Live demo | Browser tag | Interaction | Standalone npm install after publication |
+| Live demo | Browser tag | Interaction | Install from GitHub Packages |
 | --- | --- | --- | --- |
 | [Weir Gate](https://brajesh31-dev.github.io/lumen-weir-ui/weir/) | `<lumen-weir>` | Toggle button. Hold to preload; release lifts the gate and opens flow. | `npm install @brajesh31-dev/lumen-weir-ui-weir` |
 | [Pressure Head](https://brajesh31-dev.github.io/lumen-weir-ui/head/) | `<lumen-head>` | Range. Raise or lower a visible waterline against etched depth marks. | `npm install @brajesh31-dev/lumen-weir-ui-head` |
@@ -45,7 +45,7 @@ npm run build:pages
 python3 -m http.server 8080 --directory site
 ```
 
-Open `http://localhost:8080/` for all controls, or `http://localhost:8080/weir/` for one. No runtime dependencies are required. To **test a real package before registry publication**, run `npm pack ./weir` at the checkout root and install its tarball from a separate consumer project. See [offline and registry recipes](docs/DISTRIBUTION.md) for exact commands.
+Open `http://localhost:8080/` for all controls, or `http://localhost:8080/weir/` for one. No runtime dependencies are required. To **test a package built from your checkout**, run `npm pack ./weir` at the checkout root and install its tarball from a separate consumer project. See [offline and registry recipes](docs/DISTRIBUTION.md) for exact commands.
 
 ### Wire up the event
 
@@ -84,7 +84,8 @@ Set the `value` property to update from application state without replaying a us
 - **Pages:** [Live preview](https://brajesh31-dev.github.io/lumen-weir-ui/); tested Pages workflow run [49289040437](https://github.com/brajesh31-dev/lumen-weir-ui/actions/runs/49289040437).
 - **Packaging:** eight independent package archives and one umbrella verified through local offline installs. [Verification](docs/VERIFICATION.md) details the assertions.
 - **GitHub Releases:** [v1.0.0 archives and checksums](https://github.com/brajesh31-dev/lumen-weir-ui/releases/tag/v1.0.0).
-- **GitHub Packages and npmjs.com:** no published version verified. Do not interpret Pages or a local tarball as publication. [Distribution matrix](docs/DISTRIBUTION.md).
+- **GitHub Packages:** the umbrella and all eight component packages list `1.0.0` as their latest version. [Browse the nine packages](https://github.com/brajesh31-dev/lumen-weir-ui/packages).
+- **Public npm registry:** all nine package names returned HTTP 404 at verification.
 
 ## License
 
