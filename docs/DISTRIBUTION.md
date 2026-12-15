@@ -2,11 +2,11 @@
 
 Pages hosts demos, a GitHub Release can hold immutable tagged downloads, and the two registries are separate. One passing channel never proves another.
 
-| Channel | Verified status at the 2026-12-14 documentation audit | How to inspect |
+| Channel | Channel evidence | How to inspect |
 | --- | --- | --- |
 | GitHub Pages | Live gallery returned HTTP 200; last verified deployment run succeeded. | [Gallery](https://brajesh31-dev.github.io/lumen-weir-ui/) · [Hosted workflow](https://github.com/brajesh31-dev/lumen-weir-ui/actions/runs/49289040437) |
-| GitHub Releases | No versioned release listed. | [Repository releases](https://github.com/brajesh31-dev/lumen-weir-ui/releases) |
-| GitHub Packages | Packages tab showed the first-package screen; no release package verified. | [Repository packages](https://github.com/brajesh31-dev/lumen-weir-ui/packages) |
+| GitHub Releases | v1.0.0 lists nine package tarballs, a browser ZIP and SHA256SUMS. | [Download v1.0.0](https://github.com/brajesh31-dev/lumen-weir-ui/releases/tag/v1.0.0) |
+| GitHub Packages | The registry requires authentication. Check the package and version with a credential that has package read access. | [Repository packages](https://github.com/brajesh31-dev/lumen-weir-ui/packages) |
 | Public npmjs.com | The umbrella and all eight component names returned HTTP 404 at the public registry. | [npm registry website](https://www.npmjs.com/) |
 | Offline tarballs | Eight component archives and the umbrella packed and installed in isolated local consumer projects. | [Verification](VERIFICATION.md) |
 
