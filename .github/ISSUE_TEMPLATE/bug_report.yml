@@ -1,0 +1,17 @@
+name: Report a component or integration bug
+description: Which demo URL, component import or package archive did you use?
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Which demo URL, component import or package archive did you use? Include browser and version.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Steps and observed behavior
+      description: Describe the input sequence, what you expected and what happened.
+    validations:
+      required: true
