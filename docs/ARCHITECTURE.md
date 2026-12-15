@@ -17,6 +17,15 @@ The gallery style sheet frames the sample pages and never becomes a runtime requ
 
 ## Data, semantics, art
 
+```mermaid
+flowchart TD
+    Input[Keyboard or pointer] --> Native[Native control]
+    Native --> State[Normalized component value]
+    State --> Render[Readout and decorative SVG]
+    State --> Event[Public change event]
+    Host[Host property assignment] --> Render
+```
+
 1. The native element owns focus, keyboard and pointer behavior.
 2. Its event normalizes input into the public value contract. Native interactions send a single composed custom event per user action except the timed purge, which reports completion/reset rather than each progress frame.
 3. A render step updates the control state and visible readout; the SVG is decorative. Most instrument motion uses CSS transitions. Gate and purge use finite animation-frame choreography, with drawing driven by elapsed time and actual input.
